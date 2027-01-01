@@ -58,8 +58,8 @@ TAIWAN_URL = "https://taiwan.camtalkers.co.kr/"
 OG_IMAGE_PATH = "assets/og-cover.jpg"
 OG_IMAGE_W = 1200
 OG_IMAGE_H = 630
-HOME_TITLE = "캠톡 공식 1위 채용센터 캠톡커즈 전속 모델 모집"
-HOME_DESC = "캠톡 공식 1위 채용센터 캠톡커즈 전속 모델 모집. 스튜디오 화보 촬영부터 2027년 4월 대만 타이베이 CooMIC 5(코믹파이브) 행사 파견까지 확인하고 지원하세요."
+HOME_TITLE = "캠톡커즈 전속 모델 · 크리에이터 모집 | 캠톡 공식 1위 채용센터"
+HOME_DESC = "캠톡커즈 전속 모델·크리에이터 모집. 캠톡 공식 1위 채용센터에서 스튜디오 화보 촬영부터 2027년 4월 대만 타이베이 CooMIC 5(코믹파이브) 행사 파견까지 지원합니다."
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,80}$")
