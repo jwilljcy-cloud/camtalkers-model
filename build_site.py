@@ -54,11 +54,12 @@ CONTACT_PHONE_INTL = "+82-10-6387-7285"
 CONTACT_KAKAO = "hi2225"
 KAKAO_CHANNEL_URL = "https://pf.kakao.com/_NKDxjn"
 START_URL = "https://start.camtalkers.co.kr/"
+TAIWAN_URL = "https://taiwan.camtalkers.co.kr/"
 OG_IMAGE_PATH = "assets/og-cover.jpg"
 OG_IMAGE_W = 1200
 OG_IMAGE_H = 630
-HOME_TITLE = "캠톡커즈 전속 모델 캐스팅 · CAMTALKERS MODEL"
-HOME_DESC = "스튜디오 화보 촬영부터 2027년 4월 대만 타이베이 CooMIC 5 행사 파견까지. 오직 캠톡커즈에서만 연결되는 전속 모델·크리에이터 비공개 캐스팅에 지원하세요."
+HOME_TITLE = "캠톡 전속 모델 캐스팅 · 캠톡커즈 공식 모델 모집 | CAMTALKERS MODEL"
+HOME_DESC = "캠톡커즈 전속 모델 캐스팅. 스튜디오 화보 촬영부터 2027년 4월 대만 타이베이 CooMIC 5 행사 파견까지. 캠톡 전속 모델·크리에이터 비공개 캐스팅 공고를 확인하고 지원하세요."
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,80}$")
@@ -365,15 +366,15 @@ def faq_html(post: dict) -> str:
 # ────────────────────────── 공통 크롬(칼럼·아카이브) ──────────────────────────
 HEADER = """<header class="hd is-solid">
   <div class="hd-in">
-    <a class="logo" href="../index.html" aria-label="CAMTALKERS MODEL — 홈으로">CAMTALKERS <span>MODEL</span></a>
+    <a class="logo" href="../" aria-label="CAMTALKERS MODEL — 홈으로">CAMTALKERS <span>MODEL</span></a>
     <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="../index.html#lookbook">LOOKBOOK</a>
-      <a href="../index.html#casting">CASTING</a>
-      <a href="../index.html#benefits">BENEFITS</a>
-      <a href="../index.html#journal" aria-current="true">JOURNAL</a>
-      <a href="../index.html#apply">APPLY</a>
+      <a href="../#lookbook">LOOKBOOK</a>
+      <a href="../#casting">CASTING</a>
+      <a href="../#benefits">BENEFITS</a>
+      <a href="../#journal" aria-current="true">JOURNAL</a>
+      <a href="../#apply">APPLY</a>
     </nav>
-    <a class="nav-cta" href="../index.html#apply">비공개 지원</a>
+    <a class="nav-cta" href="../#apply">비공개 지원</a>
   </div>
 </header>"""
 
@@ -381,7 +382,7 @@ FOOTER = """<footer class="ft">
   <div class="ft-in">
     <p class="ft-brand">CAMTALKERS<span class="dot">·</span>model.camtalkers.co.kr<span class="dot">·</span>공식 전속 모델 캐스팅</p>
     <p>대표 조한결 · 본사 대표 직통 <a href="tel:01063877285">010-6387-7285</a> · 카카오톡 hi2225</p>
-    <p><a href="https://start.camtalkers.co.kr/" target="_blank" rel="noopener">본사 start.camtalkers.co.kr</a></p>
+    <p><a href="https://start.camtalkers.co.kr/" target="_blank" rel="noopener">본사 start.camtalkers.co.kr</a> · <a href="https://taiwan.camtalkers.co.kr/" target="_blank" rel="noopener">대만 프로젝트 taiwan.camtalkers.co.kr</a></p>
     <p class="ft-note">일부 화보는 콘셉트 이해를 돕기 위한 에디토리얼 샘플입니다.</p>
   </div>
 </footer>"""
@@ -392,8 +393,8 @@ CTA = """<section class="cta" aria-labelledby="cta-title">
     <h2 class="cta-title serif" id="cta-title">NEXT MODEL<span class="dot">.</span></h2>
     <p class="cta-sub">스튜디오 화보 촬영부터 2027 대만 타이베이 행사 파견까지. 캠톡커즈 전속 모델 캐스팅에 지금 지원하세요.</p>
     <div class="cta-actions">
-      <a class="cta-primary" href="../index.html#apply">10초 비공개 지원하기 →</a>
-      <a class="cta-ghost" href="../index.html#lookbook">화보 콘셉트 보기</a>
+      <a class="cta-primary" href="../#apply">10초 비공개 지원하기 →</a>
+      <a class="cta-ghost" href="../#lookbook">화보 콘셉트 보기</a>
     </div>
     <p class="cta-direct">카카오톡 hi2225 · 본사 대표 직통 010-6387-7285</p>
   </div>
@@ -428,6 +429,7 @@ def org_node() -> dict:
         "@type": "Organization",
         "@id": ORG_ID,
         "name": ORG_NAME,
+        "alternateName": "CAMTALKERS",
         "url": ORG_URL,
         "logo": {
             "@type": "ImageObject",
@@ -435,12 +437,21 @@ def org_node() -> dict:
             "width": 320,
             "height": 320,
         },
+        "slogan": "시작부터 성공까지 함께합니다.",
+        "description": "영상채팅 플랫폼 캠톡의 회원 모집·활동 관리와 전문 매니지먼트를 운영하는 회사",
+        "founder": {"@type": "Person", "name": "조한결"},
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "전속 모델 캐스팅",
             "telephone": CONTACT_PHONE_INTL,
             "availableLanguage": "ko",
         },
+        "sameAs": [
+            "https://open.kakao.com/o/sM4E7FYi",
+            "https://pf.kakao.com/_NKDxjn",
+            "https://blog.naver.com/angkm540",
+            "https://www.instagram.com/camtalkers_life/",
+        ],
     }
 
 
@@ -498,7 +509,7 @@ def render_column(post: dict, posts: list[dict], template: str) -> str:
             '    <div class="eyebrow">More from the Journal</div>\n'
             '    <h2 class="rel-title" id="rel-title">다음 매거진도 이어집니다</h2>\n'
             '    <p class="sec-sub">새 칼럼은 Model Journal과 홈페이지 JOURNAL 섹션에 차례로 올라갑니다.</p>\n'
-            '    <p class="rel-foot"><a href="index.html">전체 칼럼 보기 →</a> · <a href="../index.html#journal">홈페이지 JOURNAL</a></p>\n'
+            '    <p class="rel-foot"><a href="index.html">전체 칼럼 보기 →</a> · <a href="../#journal">홈페이지 JOURNAL</a></p>\n'
             "  </div>\n"
             "</section>"
         )
@@ -823,7 +834,7 @@ def validate(pages: dict[Path, str], posts: list[dict], sources: dict[str, str])
     # 2) 메타 · JSON-LD · 링크
     home_expected = f"{SITE_URL}/"
     home_text = pages[INDEX_HTML]
-    errors += check_meta("index.html", home_text, home_expected, ["Organization", "WebSite"])
+    errors += check_meta("index.html", home_text, home_expected, ["Organization", "WebSite", "FAQPage", "ItemList"])
     errors += check_links("index.html", INDEX_HTML, home_text, cache, pages)
 
     archive_path = COLUMNS_DIR / "index.html"

@@ -21,7 +21,7 @@
 ## 구조
 
 ```
-index.html                  홈 (히어로 · 룩북 · CASTING BOARD · 전속 혜택 · JOURNAL · 비공개 캐스팅 지원)
+index.html                  홈 (히어로 · 룩북 · CASTING BOARD · 전속 혜택 · JOURNAL · FAQ · 비공개 캐스팅 지원)
 build_site.py               정적 빌더 (Python 3 표준 라이브러리만 · 의존성 0)
 templates/
   column.html               칼럼 상세 템플릿
@@ -33,8 +33,9 @@ columns/
   {slug}.html               (자동 생성) 칼럼 상세 — 직접 수정 금지
   index.html                (자동 생성) Model Journal 목록 — 직접 수정 금지
 assets/
-  hero-model.png · look-01-pure.png · look-02-chic.png · look-03-stage.png   화보 4종
-  taipei-booth.png          2027 대만 CooMIC 5 공고 썸네일
+  hero-model.png · look-01-pure.png · look-02-chic.png · look-03-stage.png   화보 4종 (원본 · <picture> 폴백)
+  taipei-booth.png          2027 대만 CooMIC 5 공고 썸네일 (원본 · 폴백)
+  webp/*.webp               같은 사진의 WebP q80 (최대 폭 1080px) — 홈은 <picture>로 이쪽을 먼저 전송
   og-cover.jpg              OG/Twitter 공유 이미지 (1200×630)
   logo.png · logo-96.png · logo-160.png · favicon.png   공식 CAMTALKERS 로고
   column.css                (자동 생성) 홈 스타일 + article.css
@@ -68,7 +69,7 @@ scripts/publish.sh          빌드 + 커밋 + 푸시 헬퍼
    - `slug`: 소문자·숫자·하이픈만, 예 `2027-01-04-taipei-comic-stage-prep`
    - 마크다운: `##` 소제목(필수 2개 이상 — CSS가 `01`, `02` 번호를 자동으로 붙임), `###`, 문단,
      `-` 목록, `1.` 번호 목록, `> ` 인용, `**굵게**`, `==크림슨 강조==`, `[링크](주소)`, `---` 구분선
-   - 내부 링크: `[비공개 캐스팅 지원](../index.html#apply)`, `[화보 콘셉트](../index.html#lookbook)`
+   - 내부 링크: `[비공개 캐스팅 지원](../#apply)`, `[화보 콘셉트](../#lookbook)` (홈은 `../`, `../#앵커` 로 통일 — `../index.html` 금지)
 2. `columns/posts.json` 배열에 글 1개를 추가한다.
    ```json
    {
